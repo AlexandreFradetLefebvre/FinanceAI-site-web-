@@ -1,0 +1,116 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    {% if article.introduction %}
+    <h2 class="heading h3">Introduction</h2>
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if article.completion_beta %}
+    <h2 class="heading h3">How the Beta is looking?</h2>
+    <p class="paragraph">{{ article.completion_beta|linebreaksbr }}</p>
+    <div class="container">
+        {{ beta_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_capm %}
+    <h2 class="heading h3">How the Capital Asset Pricing Model is looking?</h2>
+    <p class="paragraph">{{ article.completion_capm|linebreaksbr }}</p>
+    <div class="container">
+        {{ capital_asset_pricing_model_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_alpha %}
+    <h2 class="heading h3">How the Alpha is looking?</h2>
+    <p class="paragraph">{{ article.completion_alpha|linebreaksbr }}</p>
+    <div class="container">
+        {{ alpha_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_jensens_alpha %}
+    <h2 class="heading h3">How the Jensens alpha is looking?</h2>
+    <p class="paragraph">{{ article.completion_jensens_alpha|linebreaksbr }}</p>
+    <div class="container">
+        {{ jensens_alpha_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_treynor_ratio %}
+    <h2 class="heading h3">How the Treynor ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_treynor_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ treynor_ratio_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_sharpe %}
+    <h2 class="heading h3">How the Sharpe ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_sharpe|linebreaksbr }}</p>
+    <div class="container">
+        {{ sharpe_ratio_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_sortino %}
+    <h2 class="heading h3">How the Sortino ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_sortino|linebreaksbr }}</p>
+    <div class="container">
+        {{ sortino_ratio_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_ulcer_performance_index %}
+    <h2 class="heading h3">How the Ulcer performance index is looking?</h2>
+    <p class="paragraph">{{ article.completion_ulcer_performance_index|linebreaksbr }}</p>
+    <div class="container">
+        {{ ulcer_performance_index_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_m2_ratio %}
+    <h2 class="heading h3">How the M2 ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_m2_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ m2_ratio_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_tracking_error %}
+    <h2 class="heading h3">How the tracking error is looking?</h2>
+    <p class="paragraph">{{ article.completion_tracking_error|linebreaksbr }}</p>
+    <div class="container">
+        {{ tracking_error_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_information_ratio %}
+    <h2 class="heading h3">How the information ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_information_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ information_ratio_data_annual_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.recommendation %}
+    <h2 class="heading h3">Conclusion</h2>
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+    {% endif %}
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

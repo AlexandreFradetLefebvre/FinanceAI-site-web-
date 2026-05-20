@@ -1,0 +1,168 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Country Sector article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+            <h1 class="heading l-h1">{{ article.title }}</h1>
+
+            <h2 class="heading h3">Introduction</h2>
+            <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+
+            {% if article.completion_revenue %}
+            <h2 class="heading h3">How the revenue is looking?</h2>
+            <p class="paragraph">{{ article.completion_revenue|linebreaksbr }}</p>
+            <div class="container">
+                {{ revenue_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_gross_profit %}
+            <h2 class="heading h3">How the gross profit is looking?</h2>
+            <p class="paragraph">{{ article.completion_gross_profit|linebreaksbr }}</p>
+            <div class="container">
+                {{ gross_profit_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_ebitda %}
+            <h2 class="heading h3">How the EBITDA is looking?</h2>
+            <p class="paragraph">{{ article.completion_ebitda|linebreaksbr }}</p>
+            <div class="container">
+                {{ ebitda_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_net_income %}
+            <h2 class="heading h3">How the net income is looking?</h2>
+            <p class="paragraph">{{ article.completion_net_income|linebreaksbr }}</p>
+            <div class="container">
+                {{ net_income_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_total_assets %}
+            <h2 class="heading h3">How the total assets are looking?</h2>
+            <p class="paragraph">{{ article.completion_total_assets|linebreaksbr }}</p>
+            <div class="container">
+                {{ total_assets_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_total_liabilities %}
+            <h2 class="heading h3">How the total liabilities are looking?</h2>
+            <p class="paragraph">{{ article.completion_total_liabilities|linebreaksbr }}</p>
+            <div class="container">
+                {{ total_liabilities_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_total_equity %}
+            <h2 class="heading h3">How the total equity is looking?</h2>
+            <p class="paragraph">{{ article.completion_total_equity|linebreaksbr }}</p>
+            <div class="container">
+                {{ total_equity_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_flow_from_operations %}
+            <h2 class="heading h3">How the cash flow from operations is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_flow_from_operations|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_flow_from_operations_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_flow_from_investing %}
+            <h2 class="heading h3">How the cash flow from investing is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_flow_from_investing|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_flow_from_investing_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_flow_from_financing %}
+            <h2 class="heading h3">How the cash flow from financing is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_flow_from_financing|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_flow_from_financing_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_net_profit_margin %}
+            <h2 class="heading h3">How the net profit margin is looking?</h2>
+            <p class="paragraph">{{ article.completion_net_profit_margin|linebreaksbr }}</p>
+            <div class="container">
+                {{ net_profit_margin_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_return_on_assets %}
+            <h2 class="heading h3">How the return on assets is looking?</h2>
+            <p class="paragraph">{{ article.completion_return_on_assets|linebreaksbr }}</p>
+            <div class="container">
+                {{ ROA_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_return_on_equity %}
+            <h2 class="heading h3">How the return on equity is looking?</h2>
+            <p class="paragraph">{{ article.completion_return_on_equity|linebreaksbr }}</p>
+            <div class="container">
+                {{ ROE_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_current_ratio %}
+            <h2 class="heading h3">How the current ratio is looking?</h2>
+            <p class="paragraph">{{ article.completion_current_ratio|linebreaksbr }}</p>
+            <div class="container">
+                {{ current_ratio_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_quick_ratio %}
+            <h2 class="heading h3">How the quick ratio is looking?</h2>
+            <p class="paragraph">{{ article.completion_quick_ratio|linebreaksbr }}</p>
+            <div class="container">
+                {{ quick_ratio_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_debt_equity_ratio %}
+            <h2 class="heading h3">How the debt to equity is looking?</h2>
+            <p class="paragraph">{{ article.completion_debt_equity_ratio|linebreaksbr }}</p>
+            <div class="container">
+                {{ debt_equity_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_debt_service_coverage_ratio %}
+            <h2 class="heading h3">How the debt service coverage ratio is looking?</h2>
+            <p class="paragraph">{{ article.completion_debt_service_coverage_ratio|linebreaksbr }}</p>
+            <div class="container">
+                {{ debt_service_coverage_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_price_to_earnings %}
+            <h2 class="heading h3">How the price to earnings is looking?</h2>
+            <p class="paragraph">{{ article.completion_price_to_earnings|linebreaksbr }}</p>
+            <div class="container">
+                {{ price_earnings_chart|safe }}
+            </div>
+            {% endif %}
+
+            <h2 class="heading h3">Conclusion</h2>
+            <p class="paragraph">{{ article.completion_conclusion|linebreaksbr }}</p>
+
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="full-page-wrapper flex-direction">
+  <div class="utility-page-content w-form">
+    <img src={% static "css/image/404_error.png" %} alt="404 image">
+    <div class="spacer _32"></div>
+    <h1 class="heading h2">Page not found.</h1>
+    <p>The page you are looking for doesn't exist or has been moved.</p>
+    <div class="spacer _16"></div>
+    <a class="button w-button" href="#">Home page</a>
+  </div>
+</div>
+{% endblock %}

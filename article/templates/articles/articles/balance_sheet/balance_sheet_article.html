@@ -1,0 +1,372 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+        <div class="centered">
+            <div class="rich-text w-richtext">
+                {% if article.title %}
+                <h1 class="heading l-h1">{{ article.title }}</h1>
+                {% endif %}
+
+                {% if article.introduction %}
+                <h2 class="heading h3">Introduction</h2>
+                <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+                {% endif %}
+
+                {% if article.completion_cash_and_cash_equivalents %}
+                <h2 class="heading h3">How the cash and cash equivalents are looking?</h2>
+                <p class="paragraph">{{ article.completion_cash_and_cash_equivalents|linebreaksbr }}</p>
+                <div class="container">
+                    {{ cash_and_cash_equivalents_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_short_term_investments %}
+                <h2 class="heading h3">How the short term investments are looking?</h2>
+                <p class="paragraph">{{ article.completion_short_term_investments|linebreaksbr }}</p>
+                <div class="container">
+                    {{ short_term_investments_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_cash_and_short_term_investments %}
+                <h2 class="heading h3">How the cash and short term investments are looking?</h2>
+                <p class="paragraph">{{ article.completion_cash_and_short_term_investments|linebreaksbr }}</p>
+                <div class="container">
+                    {{ cash_and_short_term_investments_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_accounts_receivable %}
+                <h2 class="heading h3">How the accounts receivable are looking?</h2>
+                <p class="paragraph">{{ article.completion_accounts_receivable|linebreaksbr }}</p>
+                <div class="container">
+                    {{ accounts_receivable_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_inventory %}
+                <h2 class="heading h3">How the inventory is looking?</h2>
+                <p class="paragraph">{{ article.completion_inventory|linebreaksbr }}</p>
+                <div class="container">
+                    {{ inventory_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_other_current_assets %}
+                <h2 class="heading h3">How the other current assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_other_current_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ other_current_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_current_assets %}
+                <h2 class="heading h3">How the total current assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_current_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_current_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_property_plant_and_equipment %}
+                <h2 class="heading h3">How the property, plant, and equipment are looking?</h2>
+                <p class="paragraph">{{ article.completion_property_plant_and_equipment|linebreaksbr }}</p>
+                <div class="container">
+                    {{ property_plant_and_equipment_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_goodwill %}
+                <h2 class="heading h3">How the goodwill is looking?</h2>
+                <p class="paragraph">{{ article.completion_goodwill|linebreaksbr }}</p>
+                <div class="container">
+                    {{ goodwill_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_intangible_assets %}
+                <h2 class="heading h3">How the intangible assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_intangible_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ intangible_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_long_term_investments %}
+                <h2 class="heading h3">How the long term investments are looking?</h2>
+                <p class="paragraph">{{ article.completion_long_term_investments|linebreaksbr }}</p>
+                <div class="container">
+                    {{ long_term_investments_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_tax_assets %}
+                <h2 class="heading h3">How the tax assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_tax_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ tax_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_other_fixed_assets %}
+                <h2 class="heading h3">How the other fixed assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_other_fixed_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ other_fixed_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_fixed_assets %}
+                <h2 class="heading h3">How the fixed assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_fixed_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ fixed_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_other_assets %}
+                <h2 class="heading h3">How the other assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_other_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ other_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_assets %}
+                <h2 class="heading h3">How the total assets are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_assets|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_assets_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_accounts_payable %}
+                <h2 class="heading h3">How the accounts payable are looking?</h2>
+                <p class="paragraph">{{ article.completion_accounts_payable|linebreaksbr }}</p>
+                <div class="container">
+                    {{ accounts_payable_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_short_term_debt %}
+                <h2 class="heading h3">How the short term debt is looking?</h2>
+                <p class="paragraph">{{ article.completion_short_term_debt|linebreaksbr }}</p>
+                <div class="container">
+                    {{ short_term_debt_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_tax_payables %}
+                <h2 class="heading h3">How the tax payables are looking?</h2>
+                <p class="paragraph">{{ article.completion_tax_payables|linebreaksbr }}</p>
+                <div class="container">
+                    {{ tax_payables_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_deferred_revenue %}
+                <h2 class="heading h3">How the deferred revenue is looking?</h2>
+                <p class="paragraph">{{ article.completion_deferred_revenue|linebreaksbr }}</p>
+                <div class="container">
+                    {{ deferred_revenue_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_other_current_liabilities %}
+                <h2 class="heading h3">How the other current liabilities are looking?</h2>
+                <p class="paragraph">{{ article.completion_other_current_liabilities|linebreaksbr }}</p>
+                <div class="container">
+                    {{ other_current_liabilities_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_current_liabilities %}
+                <h2 class="heading h3">How the total current liabilities are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_current_liabilities|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_current_liabilities_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_long_term_debt %}
+                <h2 class="heading h3">How the long term debt is looking?</h2>
+                <p class="paragraph">{{ article.completion_long_term_debt|linebreaksbr }}</p>
+                <div class="container">
+                    {{ long_term_debt_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_deferred_revenue_non_current %}
+                <h2 class="heading h3">How the deferred revenue non current is looking?</h2>
+                <p class="paragraph">{{ article.completion_deferred_revenue_non_current|linebreaksbr }}</p>
+                <div class="container">
+                    {{ deferred_revenue_non_current_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_deferred_tax_liabilities %}
+                <h2 class="heading h3">How the deferred tax liabilities are looking?</h2>
+                <p class="paragraph">{{ article.completion_deferred_tax_liabilities|linebreaksbr }}</p>
+                <div class="container">
+                    {{ deferred_tax_liabilities_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_other_non_current_liabilities %}
+                <h2 class="heading h3">How the other non current liabilities are looking?</h2>
+                <p class="paragraph">{{ article.completion_other_non_current_liabilities|linebreaksbr }}</p>
+                <div class="container">
+                    {{ other_non_current_liabilities_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_non_current_liabilities %}
+                <h2 class="heading h3">How the total non current liabilities are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_non_current_liabilities|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_non_current_liabilities_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_other_liabilities %}
+                <h2 class="heading h3">How the other liabilities are looking?</h2>
+                <p class="paragraph">{{ article.completion_other_liabilities|linebreaksbr }}</p>
+                <div class="container">
+                    {{ other_liabilities_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_capital_lease_obligations %}
+                <h2 class="heading h3">How the capital lease obligations are looking?</h2>
+                <p class="paragraph">{{ article.completion_capital_lease_obligations|linebreaksbr }}</p>
+                <div class="container">
+                    {{ capital_lease_obligations_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_liabilities %}
+                <h2 class="heading h3">How the total liabilities are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_liabilities|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_liabilities_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_preferred_stock %}
+                <h2 class="heading h3">How the preferred stock is looking?</h2>
+                <p class="paragraph">{{ article.completion_preferred_stock|linebreaksbr }}</p>
+                <div class="container">
+                    {{ preferred_stock_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_common_stock %}
+                <h2 class="heading h3">How the common stock is looking?</h2>
+                <p class="paragraph">{{ article.completion_common_stock|linebreaksbr }}</p>
+                <div class="container">
+                    {{ common_stock_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_retained_earnings %}
+                <h2 class="heading h3">How the retained earnings are looking?</h2>
+                <p class="paragraph">{{ article.completion_retained_earnings|linebreaksbr }}</p>
+                <div class="container">
+                    {{ retained_earnings_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_accumulated_other_comprehensive_income %}
+                <h2 class="heading h3">How the accumulated other comprehensive income is looking?</h2>
+                <p class="paragraph">{{ article.completion_accumulated_other_comprehensive_income|linebreaksbr }}</p>
+                <div class="container">
+                    {{ accumulated_other_comprehensive_income_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_other_total_shareholder_equity %}
+                <h2 class="heading h3">How the other total shareholder equity is looking?</h2>
+                <p class="paragraph">{{ article.completion_other_total_shareholder_equity|linebreaksbr }}</p>
+                <div class="container">
+                    {{ other_total_shareholder_equity_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_shareholder_equity %}
+                <h2 class="heading h3">How the total shareholder equity is looking?</h2>
+                <p class="paragraph">{{ article.completion_total_shareholder_equity|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_shareholder_equity_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_equity %}
+                <h2 class="heading h3">How the total equity is looking?</h2>
+                <p class="paragraph">{{ article.completion_total_equity|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_equity_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_liabilities_and_shareholder_equity %}
+                <h2 class="heading h3">How the total liabilities and shareholder equity are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_liabilities_and_shareholder_equity|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_liabilities_and_shareholder_equity_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_minority_interest %}
+                <h2 class="heading h3">How the minority interest is looking?</h2>
+                <p class="paragraph">{{ article.completion_minority_interest|linebreaksbr }}</p>
+                <div class="container">
+                    {{ minority_interest_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_liabilities_and_equity %}
+                <h2 class="heading h3">How the total liabilities and equity are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_liabilities_and_equity|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_liabilities_and_equity_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_investments %}
+                <h2 class="heading h3">How the total investments are looking?</h2>
+                <p class="paragraph">{{ article.completion_total_investments|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_investments_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_total_debt %}
+                <h2 class="heading h3">How the total debt is looking?</h2>
+                <p class="paragraph">{{ article.completion_total_debt|linebreaksbr }}</p>
+                <div class="container">
+                    {{ total_debt_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_net_debt %}
+                <h2 class="heading h3">How the net debt is looking?</h2>
+                <p class="paragraph">{{ article.completion_net_debt|linebreaksbr }}</p>
+                <div class="container">
+                    {{ net_debt_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.recommendation %}
+                <h2 class="heading h3">Recommendation</h2>
+                <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

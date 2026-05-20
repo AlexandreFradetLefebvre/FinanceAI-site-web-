@@ -1,0 +1,26 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="signin-background">
+<div class="w-users-userformpagewrap full-page-wrapper">
+  <h2 class="heading h1">Sign In</h2>
+  <div class="paragraph">Let's connect to your account.</div>
+    <div class="w-users-userloginformwrapper log-in-card">
+        <form>
+        <label>Email</label>
+        <input class="text-input w-input">
+        <label>Password</label>
+        <input class="text-input w-input">
+        <input class="w-users-userformbutton button w-button" value="Sign In">
+        <div class="w-users-userformfooter form-card-footer">
+          <span>Don't have an account?</span>
+          <a href="#" class="underline-link">Create one.</a>
+        </div>
+        </form>
+    </div>
+  <a class="underline-link">Forgot your password?</a>
+</div>
+</div>
+{% endblock %}

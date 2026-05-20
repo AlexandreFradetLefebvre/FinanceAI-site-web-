@@ -1,0 +1,76 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+        <div class="centered">
+            <div class="rich-text w-richtext">
+                {% if article.title %}
+                <h1 class="heading l-h1">{{ article.title }}</h1>
+                {% endif %}
+
+                {% if article.introduction %}
+                <h2 class="heading h3">Introduction</h2>
+                <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+                {% endif %}
+
+                {% if article.completion_long_term_interest_rate %}
+                <h2 class="heading h3">How the Long Term Interest rate is looking?</h2>
+                <p class="paragraph">{{ article.completion_long_term_interest_rate|linebreaksbr }}</p>
+                <div class="container">
+                    {{ long_term_interest_rate_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_short_term_interest_rate %}
+                <h2 class="heading h3">How the Short term interest rate is looking?</h2>
+                <p class="paragraph">{{ article.completion_short_term_interest_rate|linebreaksbr }}</p>
+                <div class="container">
+                    {{ short_term_interest_rate_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_narrow_money_m1 %}
+                <h2 class="heading h3">How the Narrow and broad money M1 is looking?</h2>
+                <p class="paragraph">{{ article.completion_narrow_money_m1|linebreaksbr }}</p>
+                <div class="container">
+                    {{ narrow_and_broad_money_data_annual_m1_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_narrow_money_m3 %}
+                <h2 class="heading h3">How the Narrow and broad money M3 is looking?</h2>
+                <p class="paragraph">{{ article.completion_narrow_money_m3|linebreaksbr }}</p>
+                <div class="container">
+                    {{ narrow_and_broad_money_data_annual_m3_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_purchasing_power_parity %}
+                <h2 class="heading h3">How the Purchasing power parity is looking?</h2>
+                <p class="paragraph">{{ article.completion_purchasing_power_parity|linebreaksbr }}</p>
+                <div class="container">
+                    {{ purchasing_power_parity_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_exchange_rates %}
+                <h2 class="heading h3">How the Exchange rates is looking?</h2>
+                <p class="paragraph">{{ article.completion_exchange_rates|linebreaksbr }}</p>
+                <div class="container">
+                    {{ exchange_rates_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_conclusion %}
+                <h2 class="heading h3">Conclusion</h2>
+                <p class="paragraph">{{ article.completion_conclusion|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

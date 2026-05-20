@@ -1,0 +1,31 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Balance sheet search{% endblock %}
+
+{% block content %}
+
+    <div class="searching-box">
+        <div class="income-statement-searching-box">
+            <h2>Balance sheet analysis searching page</h2>
+            <form method="get" action="{% url 'article:balance_sheet_article' %}">
+                <div class="user-box">
+                    <input type="text" name="symbol" required>
+                    <label>Enter symbol (ticker)</label>
+                </div>
+
+                <div class="user-box">
+                    <select name="language" id="language-select">
+                        <option value="">--Please choose an language--</option>
+                        <option value="english">English</option>
+                        <option value="french">French</option>
+                        <option value="german">German</option>
+                        <option value="spanish">Spanish</option>
+                    </select>
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

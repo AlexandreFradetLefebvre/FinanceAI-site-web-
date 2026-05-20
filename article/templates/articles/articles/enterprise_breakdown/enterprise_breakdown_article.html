@@ -1,0 +1,84 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    {% if article.introduction %}
+    <h2 class="heading h3">Introduction</h2>
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if article.completion_share_price %}
+    <h2 class="heading h3">How share price is looking?</h2>
+    <p class="paragraph">{{ article.completion_share_price|linebreaksbr }}</p>
+    <div class="container">
+        {{ share_price_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_market_capitalization %}
+    <h2 class="heading h3">How the market capitalization is looking?</h2>
+    <p class="paragraph">{{ article.completion_market_capitalization|linebreaksbr }}</p>
+    <div class="container">
+        {{ market_capitalization_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_total_debt %}
+    <h2 class="heading h3">How the total debt is looking?</h2>
+    <p class="paragraph">{{ article.completion_total_debt|linebreaksbr }}</p>
+    <div class="container">
+        {{ total_debt_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_minority_interest %}
+    <h2 class="heading h3">How the minority interest is looking?</h2>
+    <p class="paragraph">{{ article.completion_minority_interest|linebreaksbr }}</p>
+    <div class="container">
+        {{ minority_interest_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_preferred_equity %}
+    <h2 class="heading h3">How the preferred equity is looking?</h2>
+    <p class="paragraph">{{ article.completion_preferred_equity|linebreaksbr }}</p>
+    <div class="container">
+        {{ preferred_equity_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_cash_and_cash_equivalents %}
+    <h2 class="heading h3">How the cash and cash equivalents is looking?</h2>
+    <p class="paragraph">{{ article.completion_cash_and_cash_equivalents|linebreaksbr }}</p>
+    <div class="container">
+        {{ cash_and_cash_equivalents_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_enterprise_value %}
+    <h2 class="heading h3">How the enterprise value is looking?</h2>
+    <p class="paragraph">{{ article.completion_enterprise_value|linebreaksbr }}</p>
+    <div class="container">
+        {{ enterprise_value_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.recommendation %}
+    <h2 class="heading h3">Recommendation</h2>
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+    {% endif %}
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

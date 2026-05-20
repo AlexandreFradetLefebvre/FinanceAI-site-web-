@@ -1,0 +1,139 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Country Sector article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+        <div class="centered">
+            <div class="rich-text w-richtext">
+
+                <!-- Article Title -->
+                <h1 class="heading l-h1">{{ article.title }}</h1>
+
+                {% if article.section_1 %}
+                    <h2 class="heading h3">{{ article.section_1|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_1|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_1_chart|safe }}
+                    </div>
+                {% endif %}
+                
+                {% if article.section_2 %}
+                    <h2 class="heading h3">{{ article.section_2|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_2|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_2_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_3 %}
+                    <h2 class="heading h3">{{ article.section_3|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_3|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_3_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_4 %}
+                    <h2 class="heading h3">{{ article.section_4|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_4|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_4_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_5 %}
+                    <h2 class="heading h3">{{ article.section_5|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_5|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_5_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_6 %}
+                    <h2 class="heading h3">{{ article.section_6|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_6|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_6_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_7 %}
+                    <h2 class="heading h3">{{ article.section_7|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_7|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_7_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_8 %}
+                    <h2 class="heading h3">{{ article.section_8|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_8|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_8_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_9 %}
+                    <h2 class="heading h3">{{ article.section_9|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_9|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_9_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_10 %}
+                    <h2 class="heading h3">{{ article.section_10|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_10|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_10_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_11 %}
+                    <h2 class="heading h3">{{ article.section_11|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_11|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_11_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_12 %}
+                    <h2 class="heading h3">{{ article.section_12|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_12|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_12_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_13 %}
+                    <h2 class="heading h3">{{ article.section_13|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_13|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_13_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_14 %}
+                    <h2 class="heading h3">{{ article.section_14|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_14|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_14_chart|safe }}
+                    </div>
+                {% endif %}  
+
+                {% if article.section_15 %}
+                    <h2 class="heading h3">{{ article.section_15|linebreaksbr }}</h2>
+                    <p class="paragraph">{{ article.text_15|linebreaksbr }}</p>
+                    <div class="container">
+                        {{ data_15_chart|safe }}
+                    </div>
+                {% endif %}  
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    {% if article.introduction %}
+    <h2 class="heading h3">Introduction</h2>
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if article.completion_working_capital_to_total_assets %}
+    <h2 class="heading h3">How the working capital to total assets is looking?</h2>
+    <p class="paragraph">{{ article.completion_working_capital_to_total_assets|linebreaksbr }}</p>
+    <div class="container">
+      {{ working_capital_to_total_assets_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_retained_earnings_to_total_assets %}
+    <h2 class="heading h3">How the retained earnings to total assets is looking?</h2>
+    <p class="paragraph">{{ article.completion_retained_earnings_to_total_assets|linebreaksbr }}</p>
+    <div class="container">
+      {{ retained_earnings_to_total_assets_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_ebit_to_total_assets %}
+    <h2 class="heading h3">How the operating cycle is looking?</h2>
+    <p class="paragraph">{{ article.completion_ebit_to_total_assets|linebreaksbr }}</p>
+    <div class="container">
+      {{ ebit_to_total_assets_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_market_value_to_total_liabilities %}
+    <h2 class="heading h3">How the market value to total liabilities is looking?</h2>
+    <p class="paragraph">{{ article.completion_market_value_to_total_liabilities|linebreaksbr }}</p>
+    <div class="container">
+      {{ market_value_to_total_liabilities_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_sales_to_total_assets %}
+    <h2 class="heading h3">How the sales to total assets is looking?</h2>
+    <p class="paragraph">{{ article.completion_sales_to_total_assets|linebreaksbr }}</p>
+    <div class="container">
+      {{ sales_to_total_assets_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_altman_z_score %}
+    <h2 class="heading h3">How the Altman Z score model is looking?</h2>
+    <p class="paragraph">{{ article.completion_altman_z_score|linebreaksbr }}</p>
+    <div class="container">
+      {{ altman_z_score_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.recommendation %}
+    <h2 class="heading h3">Conclusion</h2>
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+    {% endif %}
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

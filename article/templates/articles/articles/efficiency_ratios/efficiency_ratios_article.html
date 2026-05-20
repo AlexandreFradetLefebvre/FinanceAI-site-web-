@@ -1,0 +1,132 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    {% if article.introduction %}
+    <h2 class="heading h3">Introduction</h2>
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if article.completion_days_inventory_outstanding %}
+    <h2 class="heading h3">How the days inventory outstanding is looking?</h2>
+    <p class="paragraph">{{ article.completion_days_inventory_outstanding|linebreaksbr }}</p>
+    <div class="container">
+        {{ days_of_inventory_outstanding_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_days_sales_outstanding %}
+    <h2 class="heading h3">How the days sales outstanding is looking?</h2>
+    <p class="paragraph">{{ article.completion_days_sales_outstanding|linebreaksbr }}</p>
+    <div class="container">
+        {{ days_of_sales_outstanding_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_operating_cycle %}
+    <h2 class="heading h3">How the operating cycle is looking?</h2>
+    <p class="paragraph">{{ article.completion_operating_cycle|linebreaksbr }}</p>
+    <div class="container">
+        {{ operating_cycle_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_days_accounts_payable_outstanding %}
+    <h2 class="heading h3">How the days accounts payable outstanding is looking?</h2>
+    <p class="paragraph">{{ article.completion_days_accounts_payable_outstanding|linebreaksbr }}</p>
+    <div class="container">
+        {{ days_of_accounts_payable_outstanding_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_cash_conversion_cycle %}
+    <h2 class="heading h3">How the cash conversion cycle is looking?</h2>
+    <p class="paragraph">{{ article.completion_cash_conversion_cycle|linebreaksbr }}</p>
+    <div class="container">
+        {{ cash_conversion_cycle_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_cash_conversion_efficiency %}
+    <h2 class="heading h3">How the cash conversion efficiency is looking?</h2>
+    <p class="paragraph">{{ article.completion_cash_conversion_efficiency|linebreaksbr }}</p>
+    <div class="container">
+        {{ cash_conversion_efficiency_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_receivables_turnover %}
+    <h2 class="heading h3">How the receivables turnover ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_receivables_turnover|linebreaksbr }}</p>
+    <div class="container">
+        {{ receivables_turnover_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_inventory_turnover %}
+    <h2 class="heading h3">How the inventory turnover ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_inventory_turnover|linebreaksbr }}</p>
+    <div class="container">
+        {{ inventory_turnover_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_accounts_payable_turnover %}
+    <h2 class="heading h3">How the accounts payable turnover ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_accounts_payable_turnover|linebreaksbr }}</p>
+    <div class="container">
+        {{ accounts_payable_turnover_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_sga_revenue %}
+    <h2 class="heading h3">How the SGA-to-Revenue Ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_sga_revenue|linebreaksbr }}</p>
+    <div class="container">
+        {{ sga_to_revenue_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_fixed_asset_turnover %}
+    <h2 class="heading h3">How the fixed asset turnover is looking?</h2>
+    <p class="paragraph">{{ article.completion_fixed_asset_turnover|linebreaksbr }}</p>
+    <div class="container">
+        {{ fixed_asset_turnover_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_asset_turnover %}
+    <h2 class="heading h3">How the asset turnover is looking?</h2>
+    <p class="paragraph">{{ article.completion_asset_turnover|linebreaksbr }}</p>
+    <div class="container">
+        {{ asset_turnover_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_operating_ratio %}
+    <h2 class="heading h3">How the operating ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_operating_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ operating_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.recommendation %}
+    <h2 class="heading h3">Conclusion</h2>
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+    {% endif %}
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+
+    <h1 class="article-title">{{ query.title }}</h1>
+
+    <h2 class="article-title">Introduction</h2>
+
+    <div class="article-title">{{ query.introduction|linebreaksbr }}</div>
+
+    <h2 class="article-title">What is good?</h2>
+
+    <div class="article-text">{{ query.completion_text_good|linebreaksbr }}</div>
+
+    <h2 class="article-title">What is bad?</h2>
+
+    <div class="article-text">{{ query.completion_text_bad|linebreaksbr }}</div>
+
+    <h2 class="article-title">Recommendation</h2>
+
+    <div>{{ query.recommendation|linebreaksbr }}</div>
+
+{% endblock %}

@@ -1,0 +1,266 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Cash Flow Statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+            <h1 class="heading l-h1">{{ article.title }}</h1>
+
+            <h2 class="heading h3">Introduction</h2>
+            <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+
+            {% if article.completion_net_income %}
+            <h2 class="heading h3">How the net income is looking?</h2>
+            <p class="paragraph">{{ article.completion_net_income|linebreaksbr }}</p>
+            <div class="container">
+                {{ net_income_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_depreciation_and_amortization %}
+            <h2 class="heading h3">How the depreciation and amortization are looking?</h2>
+            <p class="paragraph">{{ article.completion_depreciation_and_amortization|linebreaksbr }}</p>
+            <div class="container">
+                {{ depreciation_and_amortization_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_deferred_income_tax %}
+            <h2 class="heading h3">How the deferred income tax is looking?</h2>
+            <p class="paragraph">{{ article.completion_deferred_income_tax|linebreaksbr }}</p>
+            <div class="container">
+                {{ deferred_income_tax_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_stock_based_compensation %}
+            <h2 class="heading h3">How the stock-based compensation is looking?</h2>
+            <p class="paragraph">{{ article.completion_stock_based_compensation|linebreaksbr }}</p>
+            <div class="container">
+                {{ stock_based_compensation_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_change_in_working_capital %}
+            <h2 class="heading h3">How the change in working capital is looking?</h2>
+            <p class="paragraph">{{ article.completion_change_in_working_capital|linebreaksbr }}</p>
+            <div class="container">
+                {{ change_in_working_capital_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_accounts_receivables %}
+            <h2 class="heading h3">How the accounts receivables are looking?</h2>
+            <p class="paragraph">{{ article.completion_accounts_receivables|linebreaksbr }}</p>
+            <div class="container">
+                {{ accounts_receivables_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_inventory %}
+            <h2 class="heading h3">How the inventory is looking?</h2>
+            <p class="paragraph">{{ article.completion_inventory|linebreaksbr }}</p>
+            <div class="container">
+                {{ inventory_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_accounts_payables %}
+            <h2 class="heading h3">How the accounts payables are looking?</h2>
+            <p class="paragraph">{{ article.completion_accounts_payables|linebreaksbr }}</p>
+            <div class="container">
+                {{ accounts_payables_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_other_working_capital %}
+            <h2 class="heading h3">How the other working capital is looking?</h2>
+            <p class="paragraph">{{ article.completion_other_working_capital|linebreaksbr }}</p>
+            <div class="container">
+                {{ other_working_capital_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_other_non_cash_items %}
+            <h2 class="heading h3">How the other non-cash items are looking?</h2>
+            <p class="paragraph">{{ article.completion_other_non_cash_items|linebreaksbr }}</p>
+            <div class="container">
+                {{ other_non_cash_items_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_flow_from_operations %}
+            <h2 class="heading h3">How the cash flow from operations is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_flow_from_operations|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_flow_from_operations_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_property_plant_and_equipment %}
+            <h2 class="heading h3">How the property, plant, and equipment are looking?</h2>
+            <p class="paragraph">{{ article.completion_property_plant_and_equipment|linebreaksbr }}</p>
+            <div class="container">
+                {{ property_plant_and_equipment_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_acquisitions %}
+            <h2 class="heading h3">How the acquisitions are looking?</h2>
+            <p class="paragraph">{{ article.completion_acquisitions|linebreaksbr }}</p>
+            <div class="container">
+                {{ acquisitions_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_purchases_of_investments %}
+            <h2 class="heading h3">How the purchases of investments are looking?</h2>
+            <p class="paragraph">{{ article.completion_purchases_of_investments|linebreaksbr }}</p>
+            <div class="container">
+                {{ purchases_of_investments_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_sales_of_investments %}
+            <h2 class="heading h3">How the sales of investments are looking?</h2>
+            <p class="paragraph">{{ article.completion_sales_of_investments|linebreaksbr }}</p>
+            <div class="container">
+                {{ sales_of_investments_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_other_investing_activities %}
+            <h2 class="heading h3">How the other investing activities are looking?</h2>
+            <p class="paragraph">{{ article.completion_other_investing_activities|linebreaksbr }}</p>
+            <div class="container">
+                {{ other_investing_activities_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_flow_from_investing %}
+            <h2 class="heading h3">How the cash flow from investing is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_flow_from_investing|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_flow_from_investing_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_debt_repayment %}
+            <h2 class="heading h3">How the debt repayment is looking?</h2>
+            <p class="paragraph">{{ article.completion_debt_repayment|linebreaksbr }}</p>
+            <div class="container">
+                {{ debt_repayment_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_common_stock_issued %}
+            <h2 class="heading h3">How the common stock issued is looking?</h2>
+            <p class="paragraph">{{ article.completion_common_stock_issued|linebreaksbr }}</p>
+            <div class="container">
+                {{ common_stock_issued_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_common_stock_purchased %}
+            <h2 class="heading h3">How the common stock purchased is looking?</h2>
+            <p class="paragraph">{{ article.completion_common_stock_purchased|linebreaksbr }}</p>
+            <div class="container">
+                {{ common_stock_purchased_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_dividends_paid %}
+            <h2 class="heading h3">How the dividends paid are looking?</h2>
+            <p class="paragraph">{{ article.completion_dividends_paid|linebreaksbr }}</p>
+            <div class="container">
+                {{ dividends_paid_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_other_financing_activities %}
+            <h2 class="heading h3">How the other financing activities are looking?</h2>
+            <p class="paragraph">{{ article.completion_other_financing_activities|linebreaksbr }}</p>
+            <div class="container">
+                {{ other_financing_activities_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_flow_from_financing %}
+            <h2 class="heading h3">How the cash flow from financing is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_flow_from_financing|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_flow_from_financing_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_forex_changes_on_cash %}
+            <h2 class="heading h3">How the forex changes on cash are looking?</h2>
+            <p class="paragraph">{{ article.completion_forex_changes_on_cash|linebreaksbr }}</p>
+            <div class="container">
+                {{ forex_changes_on_cash_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_net_change_in_cash %}
+            <h2 class="heading h3">How the net cash flow is looking?</h2>
+            <p class="paragraph">{{ article.completion_net_change_in_cash|linebreaksbr }}</p>
+            <div class="container">
+                {{ net_change_in_cash_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_end_of_period %}
+            <h2 class="heading h3">How the cash end of period is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_end_of_period|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_end_of_period_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_cash_beginning_of_period %}
+            <h2 class="heading h3">How the cash beginning of period is looking?</h2>
+            <p class="paragraph">{{ article.completion_cash_beginning_of_period|linebreaksbr }}</p>
+            <div class="container">
+                {{ cash_beginning_of_period_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_operating_cash_flow %}
+            <h2 class="heading h3">How the operating cash flow is looking?</h2>
+            <p class="paragraph">{{ article.completion_operating_cash_flow|linebreaksbr }}</p>
+            <div class="container">
+                {{ operating_cash_flow_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_capital_expenditure %}
+            <h2 class="heading h3">How the capital expenditure is looking?</h2>
+            <p class="paragraph">{{ article.completion_capital_expenditure|linebreaksbr }}</p>
+            <div class="container">
+                {{ capital_expenditure_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.completion_free_cash_flow %}
+            <h2 class="heading h3">How the free cash flow is looking?</h2>
+            <p class="paragraph">{{ article.completion_free_cash_flow|linebreaksbr }}</p>
+            <div class="container">
+                {{ free_cash_flow_chart|safe }}
+            </div>
+            {% endif %}
+
+            {% if article.recommendation %}
+            <h2 class="heading h3">Conclusion</h2>
+            <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+            {% endif %}
+
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock %}

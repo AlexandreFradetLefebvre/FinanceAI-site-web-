@@ -1,0 +1,77 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="section medium">
+  <div class="container">
+    <div class="section-title-header">
+      <h1 class="heading h1 no-margin">All Liquidity Ratios Articles</h1>
+    </div>
+
+    <form method="GET" action="{% url 'articles:all_liquidity_ratios_articles' %}" class="search-form">
+      <input type="text" name="q_symbol" class="search-input" placeholder="Search by symbol...">
+      <input type="text" name="q_compagny_name" class="search-input" placeholder="Search by company name...">
+
+      <select name="q_industry" class="search-input select2">
+        <option value="">Search by industry...</option>
+        {% for industry in industries %}
+            <option value="{{ industry }}">{{ industry }}</option>
+        {% endfor %}
+      </select>
+
+      <select name="q_sector" class="search-input select2">
+        <option value="">Search by sector...</option>
+        {% for sector in sectors %}
+            <option value="{{ sector }}">{{ sector }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" class="search-button">Search</button>
+    </form>
+
+    <div class="spacer _16"></div>
+    <div class="w-dyn-list">
+      <div class="_3-grid wf-grid w-dyn-items">
+
+        {% for article in liquidity_articles %}
+        <div class="card w-dyn-item">
+            <a class="card-thumbnail w-inline-block" href="{{ article.get_absolute_url }}">
+                <img class="image-cover" src="{{ article.image.url }}">
+            </a>
+            <div class="post-info-box">
+                <a class="tag-text" href="{{ article.get_absolute_url }}">{{ article.tags.all|slice:":2"|join:", " }}</a>
+                <div class="dot-space"> • </div>
+                <div class="read-time-text">{{ article.read_time }}</div>
+            </div>
+            <a class="card-text-link w-inline-block" href="{{ article.get_absolute_url }}">
+                <h2 class="heading h3">{{ article.title }}</h2>
+                <p class="paragraph small">
+                    {{ article.introduction|truncatewords:30|linebreaks }}
+                </p>
+            </a>
+        </div>
+        {% endfor %}
+
+      </div>
+      <div class="w-pagination-wrapper pagination-wrapper"></div>
+
+    </div>
+    {% include "articles/pagination.html" with page=liquidity_articles %}
+  </div>
+</div>
+
+{% endblock %}
+
+<!-- Inclure les fichiers CSS et JavaScript de Select2 -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+  $(document).ready(function() {
+      $('.select2').select2({
+          placeholder: "Search by industry...",
+          allowClear: true
+      });
+  });
+</script>

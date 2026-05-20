@@ -1,0 +1,108 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+        <div class="centered">
+            <div class="rich-text w-richtext">
+                {% if article.title %}
+                <h1 class="heading l-h1">{{ article.title }}</h1>
+                {% endif %}
+
+                {% if article.introduction %}
+                <h2 class="heading h3">Introduction</h2>
+                <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+                {% endif %}
+
+                {% if article.completion_gross_domestic_product %}
+                <h2 class="heading h3">How the Gross Domestic product is looking?</h2>
+                <p class="paragraph">{{ article.completion_gross_domestic_product|linebreaksbr }}</p>
+                <div class="container">
+                    {{ gross_domestic_product_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_gross_domestic_product_growth %}
+                <h2 class="heading h3">How the Gross domestic product growth is looking?</h2>
+                <p class="paragraph">{{ article.completion_gross_domestic_product_growth|linebreaksbr }}</p>
+                <div class="container">
+                    {{ gross_domestic_product_growth_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_gross_domestic_product_forecast %}
+                <h2 class="heading h3">How the Gross domestic product forecast is looking?</h2>
+                <p class="paragraph">{{ article.completion_gross_domestic_product_forecast|linebreaksbr }}</p>
+                <div class="container">
+                    {{ gross_domestic_product_forecast_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_consumer_confidence_index %}
+                <h2 class="heading h3">How the Consumer confidence index is looking?</h2>
+                <p class="paragraph">{{ article.completion_consumer_confidence_index|linebreaksbr }}</p>
+                <div class="container">
+                    {{ consumer_confidence_index_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_business_confidence_index %}
+                <h2 class="heading h3">How the Business confidence index is looking?</h2>
+                <p class="paragraph">{{ article.completion_business_confidence_index|linebreaksbr }}</p>
+                <div class="container">
+                    {{ business_confidence_index_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_composite_leading_indicator %}
+                <h2 class="heading h3">How the Composite leading indicator is looking?</h2>
+                <p class="paragraph">{{ article.completion_composite_leading_indicator|linebreaksbr }}</p>
+                <div class="container">
+                    {{ composite_leading_indicator_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_producer_price_index %}
+                <h2 class="heading h3">How the Producer price index is looking?</h2>
+                <p class="paragraph">{{ article.completion_producer_price_index|linebreaksbr }}</p>
+                <div class="container">
+                    {{ producer_price_index_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_house_prices %}
+                <h2 class="heading h3">How the House prices ratio is looking?</h2>
+                <p class="paragraph">{{ article.completion_house_prices|linebreaksbr }}</p>
+                <div class="container">
+                    {{ house_prices_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_rent_prices %}
+                <h2 class="heading h3">How the Rent prices is looking?</h2>
+                <p class="paragraph">{{ article.completion_rent_prices|linebreaksbr }}</p>
+                <div class="container">
+                    {{ rent_prices_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_share_prices %}
+                <h2 class="heading h3">How the Share prices index is looking?</h2>
+                <p class="paragraph">{{ article.completion_share_prices|linebreaksbr }}</p>
+                <div class="container">
+                    {{ share_prices_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_conclusion %}
+                <h2 class="heading h3">Conclusion</h2>
+                <p class="paragraph">{{ article.completion_conclusion|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    {% if article.introduction %}
+    <h2 class="heading h3">Introduction</h2>
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if article.completion_debt_assets_ratio %}
+    <h2 class="heading h3">How the debt to assets ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_debt_assets_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ debt_to_assets_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_debt_equity_ratio %}
+    <h2 class="heading h3">How the debt to equity is looking?</h2>
+    <p class="paragraph">{{ article.completion_debt_equity_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ debt_to_equity_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_debt_service_coverage_ratio %}
+    <h2 class="heading h3">How the debt service coverage ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_debt_service_coverage_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ debt_service_coverage_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_equity_multiplier_ratio %}
+    <h2 class="heading h3">How the equity multiplier is looking?</h2>
+    <p class="paragraph">{{ article.completion_equity_multiplier_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ equity_multiplier_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_FCFY %}
+    <h2 class="heading h3">How the Free Cash Flow yield is looking?</h2>
+    <p class="paragraph">{{ article.completion_FCFY|linebreaksbr }}</p>
+    <div class="container">
+        {{ free_cash_flow_yield_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_net_debt_ebitda_ratio %}
+    <h2 class="heading h3">How the net debt to EBITDA is looking?</h2>
+    <p class="paragraph">{{ article.completion_net_debt_ebitda_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ net_debt_to_ebitda_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_cash_flow_coverage_ratio %}
+    <h2 class="heading h3">How the cash flow coverage ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_cash_flow_coverage_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ cash_flow_coverage_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_capex_coverage_ratio %}
+    <h2 class="heading h3">How the capex coverage ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_capex_coverage_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ capex_coverage_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_dividend_capex_coverage_ratio %}
+    <h2 class="heading h3">How the dividend capex coverage ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_dividend_capex_coverage_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ dividend_capex_coverage_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.recommendation %}
+    <h2 class="heading h3">Conclusion</h2>
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+    {% endif %}
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,204 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    {% if article.introduction %}
+    <h2 class="heading h3">Introduction</h2>
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if article.completion_earnings_per_share %}
+    <h2 class="heading h3">How the earnings per share is looking?</h2>
+    <p class="paragraph">{{ article.completion_earnings_per_share|linebreaksbr }}</p>
+    <div class="container">
+        {{ earnings_per_share_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_revenue_per_share %}
+    <h2 class="heading h3">How the revenue per share is looking?</h2>
+    <p class="paragraph">{{ article.completion_revenue_per_share|linebreaksbr }}</p>
+    <div class="container">
+        {{ revenue_per_share_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_price_to_earnings %}
+    <h2 class="heading h3">How the price to earnings is looking?</h2>
+    <p class="paragraph">{{ article.completion_price_to_earnings|linebreaksbr }}</p>
+    <div class="container">
+        {{ price_to_earnings_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_price_to_earnings_growth %}
+    <h2 class="heading h3">How the price to earnings growth is looking?</h2>
+    <p class="paragraph">{{ article.completion_price_to_earnings_growth|linebreaksbr }}</p>
+    <div class="container">
+        {{ price_to_earnings_growth_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_book_value_per_share %}
+    <h2 class="heading h3">How the book value per share is looking?</h2>
+    <p class="paragraph">{{ article.completion_book_value_per_share|linebreaksbr }}</p>
+    <div class="container">
+        {{ book_value_per_share_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_price_to_book %}
+    <h2 class="heading h3">How the price to book is looking?</h2>
+    <p class="paragraph">{{ article.completion_price_to_book|linebreaksbr }}</p>
+    <div class="container">
+        {{ price_to_book_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_interest_debt_per_share %}
+    <h2 class="heading h3">How the interest debt per share is looking?</h2>
+    <p class="paragraph">{{ article.completion_interest_debt_per_share|linebreaksbr }}</p>
+    <div class="container">
+        {{ interest_debt_per_share_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_capex_per_share %}
+    <h2 class="heading h3">How the CAPEX per share is looking?</h2>
+    <p class="paragraph">{{ article.completion_capex_per_share|linebreaksbr }}</p>
+    <div class="container">
+        {{ capex_per_share_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_earnings_yield %}
+    <h2 class="heading h3">How the earnings yield is looking?</h2>
+    <p class="paragraph">{{ article.completion_earnings_yield|linebreaksbr }}</p>
+    <div class="container">
+        {{ earnings_yield_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_dividend_payout_ratio %}
+    <h2 class="heading h3">How the dividend payout ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_dividend_payout_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ dividend_payout_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_dividend_yield %}
+    <h2 class="heading h3">How the dividend yield is looking?</h2>
+    <p class="paragraph">{{ article.completion_dividend_yield|linebreaksbr }}</p>
+    <div class="container">
+        {{ dividend_yield_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_weighted_dividend_yield %}
+    <h2 class="heading h3">How the weighted dividend yield is looking?</h2>
+    <p class="paragraph">{{ article.completion_weighted_dividend_yield|linebreaksbr }}</p>
+    <div class="container">
+        {{ weighted_dividend_yield_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_price_to_cash_flow %}
+    <h2 class="heading h3">How the price to Cash Flow is looking?</h2>
+    <p class="paragraph">{{ article.completion_price_to_cash_flow|linebreaksbr }}</p>
+    <div class="container">
+        {{ price_to_cash_flow_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_price_to_free_cash_flow %}
+    <h2 class="heading h3">How the price to Free Cash Flow is looking?</h2>
+    <p class="paragraph">{{ article.completion_price_to_free_cash_flow|linebreaksbr }}</p>
+    <div class="container">
+        {{ price_to_free_cash_flow_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_market_cap %}
+    <h2 class="heading h3">How the Market Cap is looking?</h2>
+    <p class="paragraph">{{ article.completion_market_cap|linebreaksbr }}</p>
+    <div class="container">
+        {{ market_cap_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_enterprise_value %}
+    <h2 class="heading h3">How the Enterprise Value is looking?</h2>
+    <p class="paragraph">{{ article.completion_enterprise_value|linebreaksbr }}</p>
+    <div class="container">
+        {{ enterprise_value_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_ev_to_sales %}
+    <h2 class="heading h3">How the EV to Sales is looking?</h2>
+    <p class="paragraph">{{ article.completion_ev_to_sales|linebreaksbr }}</p>
+    <div class="container">
+        {{ ev_to_sales_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_ev_to_ebit %}
+    <h2 class="heading h3">How the EV to EBIT is looking?</h2>
+    <p class="paragraph">{{ article.completion_ev_to_ebit|linebreaksbr }}</p>
+    <div class="container">
+        {{ ev_to_ebit_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_ev_to_ebitda %}
+    <h2 class="heading h3">How the EV to EBITDA is looking?</h2>
+    <p class="paragraph">{{ article.completion_ev_to_ebitda|linebreaksbr }}</p>
+    <div class="container">
+        {{ ev_to_ebitda_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_ev_to_operating_cash_flow %}
+    <h2 class="heading h3">How the EV to Operating Cash Flow is looking?</h2>
+    <p class="paragraph">{{ article.completion_ev_to_operating_cash_flow|linebreaksbr }}</p>
+    <div class="container">
+        {{ ev_to_operating_cash_flow_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_tangible_asset_value %}
+    <h2 class="heading h3">How the Tangible Asset Value is looking?</h2>
+    <p class="paragraph">{{ article.completion_tangible_asset_value|linebreaksbr }}</p>
+    <div class="container">
+        {{ tangible_asset_value_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_net_current_asset_value %}
+    <h2 class="heading h3">How the Net Current Asset Value is looking?</h2>
+    <p class="paragraph">{{ article.completion_net_current_asset_value|linebreaksbr }}</p>
+    <div class="container">
+        {{ net_current_asset_value_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.recommendation %}
+    <h2 class="heading h3">Conclusion</h2>
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+    {% endif %}
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

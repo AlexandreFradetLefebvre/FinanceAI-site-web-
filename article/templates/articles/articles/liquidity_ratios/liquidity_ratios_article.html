@@ -1,0 +1,84 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    {% if article.introduction %}
+    <h2 class="heading h3">Introduction</h2>
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if article.completion_current_ratio %}
+    <h2 class="heading h3">How the current ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_current_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ current_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_quick_ratio %}
+    <h2 class="heading h3">How the quick ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_quick_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ quick_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_cash_ratio %}
+    <h2 class="heading h3">How the cash ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_cash_ratio|linebreaksbr }}</p>
+    <div class="container">
+        {{ cash_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_working_capital %}
+    <h2 class="heading h3">How the working capital is looking?</h2>
+    <p class="paragraph">{{ article.completion_working_capital|linebreaksbr }}</p>
+    <div class="container">
+        {{ working_capital_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_operating_cash_flow %}
+    <h2 class="heading h3">How the operating cash flow is looking?</h2>
+    <p class="paragraph">{{ article.completion_operating_cash_flow|linebreaksbr }}</p>
+    <div class="container">
+        {{ operating_cash_flow_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_operating_cash_flow_sale %}
+    <h2 class="heading h3">How the operating cash flow for sale is looking?</h2>
+    <p class="paragraph">{{ article.completion_operating_cash_flow_sale|linebreaksbr }}</p>
+    <div class="container">
+        {{ operating_cash_flow_to_sales_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.completion_short_term_coverage %}
+    <h2 class="heading h3">How the short term coverage ratio is looking?</h2>
+    <p class="paragraph">{{ article.completion_short_term_coverage|linebreaksbr }}</p>
+    <div class="container">
+        {{ short_term_coverage_ratio_chart|safe }}
+    </div>
+    {% endif %}
+
+    {% if article.recommendation %}
+    <h2 class="heading h3">Conclusion</h2>
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+    {% endif %}
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+        <div class="centered">
+            <div class="rich-text w-richtext">
+                {% if article.title %}
+                <h1 class="heading l-h1">{{ article.title }}</h1>
+                {% endif %}
+
+                {% if article.introduction %}
+                <h2 class="heading h3">Introduction</h2>
+                <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+                {% endif %}
+
+                {% if article.completion_unemployment_rates %}
+                <h2 class="heading h3">How the Unemployment Rates is looking?</h2>
+                <p class="paragraph">{{ article.completion_unemployment_rates|linebreaksbr }}</p>
+                <div class="container">
+                    {{ unemployment_rate_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_labour_productivity %}
+                <h2 class="heading h3">How the Labour Productivity is looking?</h2>
+                <p class="paragraph">{{ article.completion_labour_productivity|linebreaksbr }}</p>
+                <div class="container">
+                    {{ labour_productivity_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_income_inequality %}
+                <h2 class="heading h3">How the Income Inequality is looking?</h2>
+                <p class="paragraph">{{ article.completion_income_inequality|linebreaksbr }}</p>
+                <div class="container">
+                    {{ income_inequality_data_annual_chart|safe }}
+                </div>
+                {% endif %}
+
+                {% if article.completion_conclusion %}
+                <h2 class="heading h3">Conclusion</h2>
+                <p class="paragraph">{{ article.completion_conclusion|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Income statement article{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container w-container">
+      <div class="text-box centered">
+        <div class="rich-text w-richtext">
+
+    <h1 class="heading l-h1">{{ article.title }}</h1>
+
+    <h2 class="heading h3">Introduction</h2>
+
+    <p class="paragraph">{{ article.introduction|linebreaksbr }}</p>
+
+    <h2 class="heading h3">How the Net Profit Margin is looking?</h2>
+
+    <p class="paragraph">{{ article.completion_net_profit_margin|linebreaksbr }}</p>
+
+    <div class="container">
+        {{ net_profit_margin_chart|safe }}
+      </div>
+
+    <h2 class="heading h3">How the Asset Turnover is looking?</h2>
+
+    <p class="paragraph">{{ article.completion_asset_turnover|linebreaksbr }}</p>
+
+    <div class="container">
+        {{ asset_turnover_chart|safe }}
+      </div>
+
+    <h2 class="heading h3">How the Equity Multiplier is looking?</h2>
+
+    <p class="paragraph">{{ article.completion_equity_multiplier|linebreaksbr }}</p>
+
+    <div class="container">
+        {{ equity_multiplier_chart|safe }}
+      </div>
+
+    <h2 class="heading h3">How the Return on Equity is looking?</h2>
+
+    <p class="paragraph">{{ article.completion_roe|linebreaksbr }}</p>
+
+    <div class="container">
+        {{ roe_chart|safe }}
+      </div>
+
+    <h2 class="heading h3">Recommendation</h2>
+
+    <p class="paragraph">{{ article.recommendation|linebreaksbr }}</p>
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

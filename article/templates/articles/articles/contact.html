@@ -1,0 +1,42 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="section light-grey">
+  <div class="container">
+    <div class="w-layout-grid _2-grid wf-grid">
+      <div class="text-box _500px">
+        <div class="title">CONTACT</div>
+        <h1 class="heading h1">Contact our administration</h1>
+        <p class="paragraph medium">
+            Reach out to request an analysis article on a specific stock or country.
+        </p>
+      </div>
+      <div class="contact-card">
+      <div class="form w-form">
+        <form class="form">
+          <div class="field-block">
+            <label for="first-name">First name*</label>
+            <input class="text-input w-input" placeholder="Your first name">
+          </div>
+          <div class="field-block">
+            <label for="last-name">Last name*</label>
+            <input class="text-input w-input" placeholder="Your last name">
+          </div>
+          <div class="field-block">
+            <label for="email">Email*</label>
+            <input class="text-input w-input" placeholder="example@email.com">
+          </div>
+          <div class="field-block">
+            <label for="message">Your Message*</label>
+            <textarea class="text-area w-input" placeholder="Enter message here"></textarea>
+          </div>
+          <input class="sign-button no-margin w-button" type="submit">
+        </form>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

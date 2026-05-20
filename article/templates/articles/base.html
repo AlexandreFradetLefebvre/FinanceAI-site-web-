@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{% block title %}AIFinance Functionalities{% endblock %}</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href={% static "css/article.css" %}>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+  </head>
+
+  <body class="body-container">
+    <header class="header">
+      <a class="logo-link" href="{% url 'article:home_page' %}"><img class="logo" alt="FinanceAI logo" src={% static "css/image/SmartFinanceAILogo3.jpg" %}></a>
+      <nav class="main-nav">
+        <ul class="nav-link">
+
+          <li>
+
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>Categories</a>
+
+              <div class="dropdown-menu categories-grid">
+                <a class="link" href="#" data-dropdown-button>Financial Statement</a>
+                <a class="link" href="#" data-dropdown-button>Ratios</a>
+                <a class="link" href="#" data-dropdown-button>Models</a>
+                <a class="link" href="#" data-dropdown-button>Risk</a>
+                <a class="link" href="#" data-dropdown-button>Performance</a>
+                <a class="link" href="#" data-dropdown-button>Economics</a>
+              </div>   
+
+            </div>
+
+          </li>
+
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#"></a></li>
+        </ul>
+      </nav>
+      <a class="login-link" href="#">
+        Log In
+      </a>
+      <a class="sign-link" href="#"
+        ><button class="sign-button">Sign In</button></a
+      >
+    </header>
+
+    <nav class="second-nav">
+      <ul class="nav-link">
+
+        <li>
+          <div class="dropdown" data-dropdown>
+            <a class="link" href="#" data-dropdown-button>Economics</a>
+            <div class="dropdown-menu categories-grid">
+
+              <div>
+                <a href="{% url 'article:all_economy_articles' %}" class="link">Economy</a>
+              </div>
+
+              <div>
+                <a href="{% url 'article:all_economics_finance_articles' %}" class="link">Finance</a>
+              </div>
+
+              <div>
+                <a href="{% url 'article:all_government_articles' %}" class="link">Government</a>
+              </div>
+
+              <div>
+                <a href="{% url 'article:all_jobs_articles' %}" class="link">Jobs</a>
+              </div>
+
+            </div>
+          </div>
+        </li>
+     
+          <li>
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>Financial Statement</a>
+              <div class="dropdown-menu categories-grid">
+
+                <div>
+                  <a href="{% url 'article:all_balance_sheet_articles' %}" class="link">Balance Sheet Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_cash_flow_statement_articles' %}" class="link">Cash Flow Statement Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_income_statement_articles' %}" class="link">Income Statement Analysis</a>
+                </div>
+
+
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>Industry</a>
+              <div class="dropdown-menu categories-grid risk">
+
+                <div>
+                  <a href="{% url 'article:all_industry_articles' %}" class="link">Industry Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_compagny_industry_articles' %}" class="link">Company vs. Industry Comparison Analysis</a>
+                </div>
+
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>Models</a>
+              <div class="dropdown-menu categories-grid">
+
+                <div>
+                  <a href="{% url 'article:all_altman_articles' %}" class="link">Altman Z-Score Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_EV_breakdown_articles' %}" class="link">Enterprise Value Breakdown Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_extended_dupont_articles' %}" class="link">Extended DuPont Analysis</a>
+                </div>
+
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>News</a>
+              <div class="dropdown-menu categories-grid risk">
+
+                <div>
+                  <a href="{% url 'article:all_news_articles' %}" class="link">News</a>
+                </div>
+
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>Ratios</a>
+              <div class="dropdown-menu categories-grid">
+
+                <div>
+                  <a href="{% url 'article:all_efficiency_ratios_articles' %}" class="link">Efficiency Ratios Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_liquidity_ratios_articles' %}" class="link">Liquidity Ratios Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_profitability_ratios_articles' %}" class="link">Profitability Ratios Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_solvency_ratios_articles' %}" class="link">Solvency Ratios Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_valuation_ratios_articles' %}" class="link">Valuation Ratios Analysis</a>
+                </div>
+
+
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>Sector</a>
+              <div class="dropdown-menu categories-grid risk">
+
+                <div>
+                  <a href="{% url 'article:all_sector_articles' %}" class="link">Sector Analysis</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_compagny_sector_articles' %}" class="link">Company vs. Sector Comparison Analysis</a>
+                </div>
+
+              </div>
+            </div>
+          </li>
+        
+          <li>
+            <div class="dropdown" data-dropdown>
+              <a class="link" href="#" data-dropdown-button>Top</a>
+              <div class="dropdown-menu categories-grid risk">
+
+                <div>
+                  <a href="{% url 'article:all_biggest_country_industry_articles' %}" class="link">Biggest Country Per Industry</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_biggest_country_sector_articles' %}" class="link">Biggest Country Per Sector</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_top_country_industry_articles' %}" class="link">Top Country Per Industry</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_top_compagny_country_industry_articles' %}" class="link">Top Compagny Per Industry</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_top_growth_industry_articles' %}" class="link">Top Growth Compagnies Per Industry</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_top_country_sector_articles' %}" class="link">Top Country Per Sector</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_top_compagny_country_sector_articles' %}" class="link">Top Compagny Per Sector</a>
+                </div>
+
+                <div>
+                  <a href="{% url 'article:all_top_growth_sector_articles' %}" class="link">Top Growth Compagnies Per Sector</a>
+                </div>
+
+              </div>
+            </div>
+          </li>
+        
+      </ul>
+    </nav>
+
+    <section class="middle-section">
+        {% block content %} 
+        {% endblock %}
+    </section>
+
+
+
+    <footer>
+      <div class="row">
+        <div class="col">
+          <img class="footer-logo" alt="FinanceAI logo" src={% static "css/image/SmartFinanceAILogo3.jpg" %}>
+          <p>This is a description of the compagnie</p>
+        </div>
+        <div class="col">
+          <h3>Office</h3>
+          <p>161 Rue du Bluenose</p>
+          <p>Levis, G6V8R2</p>
+          <p>Quebec, Canada</p>
+          <p class="email-id">fradet_47@hotmail.com</p>
+          <h4>1-418-906-8071</h4>
+        </div>
+        <div class="col">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Contacts</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Newsletter</h3>
+          <form>
+            <span class="material-symbols-outlined">mail</span>
+            <input type="email" placeholder="Enter your email here" required />
+            <button class="submit-email" type="submit">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </form>
+          <div class="socials-icons">
+            <a href="#"
+              ><img class="facebook-icon" alt="Facebook logo" src={% static "css/icons/facebook.png" %}/></a
+            >
+            <a href="#"
+              ><img class="twitter-icon" alt="Twitter logo" src={% static "css/icons/twitter.png" %}/></a
+            >
+            <a href="#"
+              ><img class="linked-icon" alt="LinkedIn logo" src={% static "css/icons/linkedin.png" %}/></a
+            >
+            <a href="#"
+              ><img class="tiktok-icon" alt="Tiktok logo" src={% static "css/icons/tiktok.png" %}/></a
+            >
+          </div>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">FinanceAI &#169; 2024 - All Rights Reserved</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.js" integrity="sha512-ZKNVEa7gi0Dz4Rq9jXcySgcPiK+5f01CqW+ZoKLLKr9VMXuCsw3RjWiv8ZpIOa0hxO79np7Ec8DDWALM0bDOaQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="text/javascript" src="{% static 'js/script.js' %}"></script>
+  </body>
+</html>

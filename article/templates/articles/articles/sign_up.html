@@ -1,0 +1,33 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="signin-background">
+<div class="w-users-userformpagewrap full-page-wrapper">
+  <h2 class="heading h1">Sign up</h2>
+  <div class="paragraph">Create an account in just few steps.</div>
+    <div class="w-users-usersignupformwrapper log-in-card">
+        <div class="spacer _16"></div>
+        <form>
+          <label>Email</label>
+          <input class="text-input w-input">
+          <label>Name</label>
+          <input class="text-input w-input">
+          <label>Password</label>
+          <input class="text-input w-input">
+          <label class="w-checkbox form-checkbox">
+            <div class="w-checkbox-input w-checkbox-input--inputType-custom checkbox w--redirected-checked"></div>
+            <input name="checkbox" type="checkbox" style="opacity: 0; position: absolute; z-index: -1;">
+            <span class="w-form-label" for="checkbox">By creating an account, I agree to this website's <a class="underline-link">privacy policy</a>.</span>
+          </label>
+          <input class="w-users-userformbutton button w-button" value="Sign Up">
+          <div class="w-users-userformfooter form-card-footer">
+            <span>Already have an account?</span>
+            <a href="#" class="underline-link">Sign In</a>
+          </div>
+        </form>
+    </div>
+</div>
+</div>
+{% endblock %}
